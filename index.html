@@ -406,29 +406,19 @@
     body.dark-mode .settings {
       color: #bcd9d0;
     }
-    /* الإذاعات */
-    .radios-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.8rem;
-    }
-    .radio-card {
-      background: white;
-      border-radius: 30px;
-      padding: 1.8rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-    }
-    body.dark-mode .radio-card {
-      background: #2f3e44;
-    }
-    .radio-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-      color: #2c7a6e;
-    }
-    .radio-card audio {
+    /* الإذاعات - iframe */
+    .radio-iframe-container {
       width: 100%;
+      height: 600px;
       border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      margin-top: 1rem;
+    }
+    .radio-iframe-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
     /* الفوتر - مع التصميم السابق */
     footer {
@@ -566,6 +556,9 @@
       .cards-grid {
         gap: 25px;
       }
+      .radio-iframe-container {
+        height: 500px;
+      }
     }
   </style>
 </head>
@@ -621,9 +614,9 @@
       </div>
     </div>
 
-    <!-- قسم الإذاعات -->
+    <!-- قسم الإذاعات - مضمن من Radio Garden -->
     <div id="radiosTab" class="tab-content">
-      <div class="radios-grid" id="radiosGrid"></div>
+      <div class="radio-iframe-container" id="radiosContainer"></div>
     </div>
   </main>
 
@@ -683,14 +676,6 @@
         { id: 105, text: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", count: 33 }
       ]
     };
-
-    const radioStations = [
-      { country: "مصر", name: "إذاعة القرآن الكريم", url: "https://radio.alquran.eu/egypt" },
-      { country: "السعودية", name: "إذاعة الحرم المكي", url: "https://radio.alquran.eu/makkah" },
-      { country: "السعودية", name: "إذاعة الحرم النبوي", url: "https://radio.alquran.eu/madinah" },
-      { country: "الإمارات", name: "إذاعة القرآن الكريم", url: "https://radio.alquran.eu/emirates" },
-      { country: "الكويت", name: "إذاعة القرآن الكريم", url: "https://radio.alquran.eu/kuwait" }
-    ];
 
     // ==================== 2. IndexedDB ====================
     let db;
@@ -852,18 +837,20 @@
       updateCanvas();
     }
 
-    // ==================== 7. الإذاعات ====================
+    // ==================== 7. الإذاعات - تضمين Radio Garden ====================
     function renderRadios() {
-      const grid = document.getElementById('radiosGrid');
-      grid.innerHTML = radioStations.map(r => `
-        <div class="radio-card">
-          <h3>${r.country} - ${r.name}</h3>
-          <audio controls>
-            <source src="${r.url}" type="audio/mpeg">
-            متصفحك لا يدعم الصوت.
-          </audio>
-        </div>
-      `).join('');
+      const container = document.getElementById('radiosContainer');
+      container.innerHTML = `
+        <iframe 
+          src="https://radio.garden/listen/quran-fm-98-2-idhaet-alqran-alkrym/GQxvGBNK?hl=ar" 
+          width="100%" 
+          height="100%" 
+          frameborder="0" 
+          style="border:0;" 
+          allowfullscreen 
+          allow="autoplay; encrypted-media">
+        </iframe>
+      `;
     }
 
     // ==================== 8. التبويبات ====================
@@ -928,7 +915,7 @@
     renderMorning();
     renderEvening();
     renderTasbeehButtons();
-    renderRadios();
+    renderRadios(); // تمهيد لظهور الإذاعات عند الانتقال إليها
     initCanvas();
   </script>
 </body>
